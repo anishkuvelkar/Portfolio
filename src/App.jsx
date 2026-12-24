@@ -1,24 +1,115 @@
 import React from 'react';
-import Navbar from './sections/navbar';
-import Hero from './sections/hero';
-import About from './sections/about';
-import Technology from './sections/technology';
-import Projects from './sections/projects';
-import Contact from './sections/contact';
-import Education from './sections/education';
+import { motion } from 'framer-motion';
+import heroImg from './images/HeroImg.jpg';
 
-const App = () => {
-  return (
-    <div className="bg-black text-white min-h-screen">
-      <Navbar />
-      <Hero/>
-      <About/>
-      <Projects/>
-      <Education/>
-      <Technology/>
-      <Contact/>
-    </div>
-  );
+const metrics = [
+  ['100%', 'injected tool errors caught'],
+  ['13/13', 'red-team adversarial tests'],
+  ['8.3M+', 'orders in demand planning'],
+  ['2 years', 'ahead of industry standards'],
+];
+const experience = [
+  {
+    company: 'Tiger Analytics · Client: PepsiCo', role: 'GenAI Engineer — Project PepGenX 2.0 | AI Observability', date: 'Oct 2026 — Present', place: 'Dallas, TX',
+    points: [
+      'End-to-end GenAI platform for creating agents, tools, and MCP servers and deploying them dev-to-QA-to-prod. Repo cloner cloned a template to GitHub for local build, with cloud and evaluation metrics preconfigured by agent/tool/MCP type; branch pushes triggered QA/prod pipelines with Apigee proxy URLs, evaluations, and red-teaming.',
+      'Created 4 LLM-as-a-judge orchestrator metrics in EaaS (Evaluation as a service) using FastAPI and Azure OpenAI',
+      'Instrumented a Temporal worker (LangGraph, A2A, MCP) with OpenTelemetry across 3 agents, streaming spans through producer and consumer OTel collectors via Kafka into Arize on Kubernetes',
+      'Established 11 RAG, safety and tool-calling evaluators on golden datasets, building a custom tool-output judge that caught 100% of injected tool errors',
+      'Implemented automated red-team CI gates with Promptfoo and GitHub Actions, fixing a system-prompt leak to reach 13/13 passing adversarial tests',
+      'Deployed 5 containerized AI agents to Azure Kubernetes Service with Helm, Argo CD, GitOps and Claude Code',
+    ],
+  },
+  {
+    company: 'Tiger Analytics · Client: McKesson', role: 'Forward Deployed Engineer — Project WAC AI | Onshore US Team Lead', date: 'May 2026 — Oct 2026', place: 'Dallas, TX',
+    points: [
+      'Built a 4-agent GPT-4o pipeline on Azure AI Foundry, automating end-to-end WAC pricing classification across 100+ weekly Salesforce cases',
+      'Architected Azure Logic App workflows with 6-path deduplication & dynamic SOQL queries, routing payloads to Azure Function Apps for durable orchestration',
+      'Engineered 10+ LLM classification prompts with Azure Document Intelligence OCR, achieving 90%+ confidence across 5+ pharmaceutical pricing document formats',
+      'Designed Azure SQL pipelines with NDC/UPC validation across 4 agents, enabling automated MuleSoft API submission of pricing metadata',
+    ],
+  },
+  {
+    company: 'BalanX-Bio', role: 'AI Engineer — Multimodal Agentic Systems & Cloud Deployment', date: 'Jan 2026 — Apr 2026', place: 'East Lansing, MI',
+    points: [
+      'Developed patent-pending multimodal LLM agents fusing biosensor/genomic embeddings across a 12-layer architecture; hallucinations reduced to <2%',
+      'Constructed RAG pipelines with LangChain, FAISS & AWS (S3/EC2) integrating structured/unstructured inputs for multi-agent responses; reduced latency by 32%',
+      'Launched 3+ real-time inference systems on AWS & Vertex AI via Docker, cutting deployment time by 60% across agentic workflows',
+    ],
+  },
+  {
+    company: 'BrownTape Technologies', role: 'AI & Data Engineer — B2B eCommerce Automation', date: 'Aug 2022 — Mar 2023', place: 'Goa, India',
+    points: [
+      'Reduced stockouts by 27% and improved SLA compliance by 16–20% using ARIMA, Prophet, LSTM & Vertex AI with LLM-assisted demand planning over 8.3M+ orders',
+      'Enhanced efficiency by 24% via LangChain recommendation agents with FAISS across 8M+ orders; deployed Flask APIs on AWS with agent-assisted monitoring',
+      'Increased productivity by 14% via Dockerized ML pipelines & PostgreSQL/Snowflake ETL with SQL-validated reporting across large-scale financial datasets',
+    ],
+  },
+];
+const projects = [
+  ['RentLore', 'Lead Engineer (GenAI & Agentic Systems)', 'LangChain + FastAPI RAG chatbot using OpenAI LLMs, embedding ~300 landlord reviews into FAISS/MongoDB; boosted grounding by ~25% and cut entity hallucinations by ~60% via Fuzzy Levenshtein disambiguation.'],
+  ['Scoutify', 'Syracuse University', 'Processed 3.6K+ YouTube API data points across 5M+ artists; forecasting models with Cursor, Gemini 1.5 Pro & LangChain, improving content decisions by 80% with automated PDF reports.'],
+];
+const skills = [
+  ['Programming', 'Python · SQL · SOQL · R · C++ · C · Bash'],
+  ['GenAI & Agents', 'GPT-4o · Azure OpenAI · Claude · LangChain · LangGraph · MCP · A2A · RAG · Prompt Engineering'],
+  ['Evaluation & Observability', 'LLM-as-a-judge · Promptfoo · Red-teaming · OpenTelemetry · Kafka · Arize · MLflow'],
+  ['Cloud & DevOps', 'Azure AKS · AWS · GCP Vertex AI · Docker · Kubernetes · Helm · Argo CD · GitHub Actions'],
+  ['Data', 'PostgreSQL · MongoDB · Snowflake · Azure SQL · FAISS · Databricks · Palantir Foundry'],
+  ['ML', 'TensorFlow · PyTorch · Scikit-learn · Keras · HuggingFace · ARIMA · Prophet · LSTM'],
+];
+const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-80px' }, transition: { duration: .55 } };
+
+export default function App() {
+  return <div className="site">
+    <header className="nav">
+      <a className="brand" href="#top">AK<span>.</span></a>
+      <nav><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <a className="navCta" href="mailto:anishkuvelkar88@gmail.com">Hire me</a>
+    </header>
+    <main id="top">
+      <section className="hero">
+        <motion.div {...fade} className="heroCopy">
+          <p className="eyebrow">GenAI & Agentic AI Engineer · Amsterdam-ready · Requires NL Sponsorship</p>
+          <h1>I build production AI agents people can trust.</h1>
+          <p className="lead">I’m Anish Kuvelkar. At PepsiCo, I work on PepGenX 2.0 — a platform for creating agents, tools, and MCP servers, then deploying them dev-to-QA-to-prod with evaluation as a service, observability, and red-teaming built in.</p>
+          <div className="actions"><a className="primary" href="#work">See impact</a><a className="secondary" href="https://github.com/anishkuvelkar" target="_blank" rel="noreferrer">GitHub</a><a className="secondary" href="https://www.linkedin.com/in/anishkuvelkar" target="_blank" rel="noreferrer">LinkedIn</a></div>
+          <div className="metrics">{metrics.map(([v,l]) => <div key={l}><strong>{v}</strong><span>{l}</span></div>)}</div>
+        </motion.div>
+        <motion.div {...fade} className="portrait"><img src={heroImg} alt="Anish Kuvelkar" /><div className="badge">PepGenX 2.0<br/><b>Evaluation · Observability · Red-teaming</b></div></motion.div>
+      </section>
+
+      <section className="strip"><span>Python 5 yrs</span><span>SQL 5 yrs</span><span>Docker 3 yrs</span><span>LangGraph</span><span>Azure</span><span>Kubernetes</span><span>MCP</span><span>OpenTelemetry</span></section>
+
+      <section id="work" className="section">
+        <motion.div {...fade}><p className="eyebrow">Experience</p><h2>Most recent first. Exact impact.</h2></motion.div>
+        <div className="timeline">{experience.map(job => <motion.article {...fade} className="job" key={job.company+job.date}>
+          <div className="jobMeta"><span>{job.date}</span><span>{job.place}</span></div>
+          <div><h3>{job.role}</h3><p className="company">{job.company}</p><ul>{job.points.map(p => <li key={p}>{p}</li>)}</ul></div>
+        </motion.article>)}</div>
+      </section>
+
+      <section id="projects" className="section">
+        <motion.div {...fade}><p className="eyebrow">Projects</p><h2>Built, measured, shipped.</h2></motion.div>
+        <div className="cards">{projects.map(([name,role,text]) => <motion.article {...fade} className="card" key={name}><p>{role}</p><h3>{name}</h3><span>{text}</span></motion.article>)}</div>
+      </section>
+
+      <section id="skills" className="section">
+        <motion.div {...fade}><p className="eyebrow">Skills</p><h2>GenAI systems, end to end.</h2></motion.div>
+        <div className="skillGrid">{skills.map(([k,v]) => <motion.div {...fade} className="skill" key={k}><h3>{k}</h3><p>{v}</p></motion.div>)}</div>
+      </section>
+
+      <section className="section split">
+        <motion.div {...fade}><p className="eyebrow">Education</p><h2>Syracuse + Goa.</h2><p className="muted">M.S. Computer Engineering, Syracuse University (2023–2025). B.E. Computer Engineering, Goa College of Engineering (2018–2022).</p></motion.div>
+        <motion.div {...fade} className="quote">“Agent demos are easy. Production trust is the product.”</motion.div>
+      </section>
+
+      <section id="contact" className="contact">
+        <p className="eyebrow">Next role</p><h2>Let’s build reliable agents in Amsterdam.</h2>
+        <p>Open to GenAI, forward-deployed, AI platform, and ML engineering roles. I require Dutch Highly Skilled Migrant sponsorship and will relocate after permit approval.</p>
+        <div className="actions center"><a className="primary" href="mailto:anishkuvelkar88@gmail.com">anishkuvelkar88@gmail.com</a><a className="secondary" href="tel:+16802079450">+1 (680) 207-9450</a></div>
+      </section>
+    </main>
+    <footer>© {new Date().getFullYear()} Anish Kuvelkar · GenAI & Agentic AI Engineer</footer>
+  </div>;
 }
-
-export default App;
