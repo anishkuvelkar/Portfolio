@@ -10,7 +10,7 @@ const metrics = [
 ];
 const experience = [
   {
-    company: 'Tiger Analytics · Client: PepsiCo', role: 'GenAI Engineer — Project PepGenX 2.0 | AI Observability', date: 'Oct 2026 — Present', place: 'Dallas, TX',
+    company: 'Tiger Analytics · Client: PepsiCo', logos: [['Tiger Analytics','/logos/tiger.png'],['PepsiCo','/logos/pepsico.png']], role: 'GenAI Engineer — Project PepGenX 2.0 | AI Observability', date: 'Oct 2026 — Present', place: 'Dallas, TX',
     points: [
       'End-to-end GenAI platform for creating agents, tools, and MCP servers and deploying them dev-to-QA-to-prod. Repo cloner cloned a template to GitHub for local build, with cloud and evaluation metrics preconfigured by agent/tool/MCP type; branch pushes triggered QA/prod pipelines with Apigee proxy URLs, evaluations, and red-teaming.',
       'Created 4 LLM-as-a-judge orchestrator metrics in EaaS (Evaluation as a service) using FastAPI and Azure OpenAI',
@@ -21,7 +21,7 @@ const experience = [
     ],
   },
   {
-    company: 'Tiger Analytics · Client: McKesson', role: 'Forward Deployed Engineer — Project WAC AI | Onshore US Team Lead', date: 'May 2026 — Oct 2026', place: 'Dallas, TX',
+    company: 'Tiger Analytics · Client: McKesson', logos: [['Tiger Analytics','/logos/tiger.png'],['McKesson','/logos/mckesson.png']], role: 'Forward Deployed Engineer — Project WAC AI | Onshore US Team Lead', date: 'May 2026 — Oct 2026', place: 'Dallas, TX',
     points: [
       'Built a 4-agent GPT-4o pipeline on Azure AI Foundry, automating end-to-end WAC pricing classification across 100+ weekly Salesforce cases',
       'Architected Azure Logic App workflows with 6-path deduplication & dynamic SOQL queries, routing payloads to Azure Function Apps for durable orchestration',
@@ -30,7 +30,7 @@ const experience = [
     ],
   },
   {
-    company: 'BalanX-Bio', role: 'AI Engineer — Multimodal Agentic Systems & Cloud Deployment', date: 'Jan 2026 — Apr 2026', place: 'East Lansing, MI',
+    company: 'BalanX-Bio', logos: [['BalanX-Bio',null]], role: 'AI Engineer — Multimodal Agentic Systems & Cloud Deployment', date: 'Jan 2026 — Apr 2026', place: 'East Lansing, MI',
     points: [
       'Developed patent-pending multimodal LLM agents fusing biosensor/genomic embeddings across a 12-layer architecture; hallucinations reduced to <2%',
       'Constructed RAG pipelines with LangChain, FAISS & AWS (S3/EC2) integrating structured/unstructured inputs for multi-agent responses; reduced latency by 32%',
@@ -38,7 +38,7 @@ const experience = [
     ],
   },
   {
-    company: 'BrownTape Technologies', role: 'AI & Data Engineer — B2B eCommerce Automation', date: 'Aug 2022 — Mar 2023', place: 'Goa, India',
+    company: 'BrownTape Technologies', logos: [['BrownTape',null]], role: 'AI & Data Engineer — B2B eCommerce Automation', date: 'Aug 2022 — Mar 2023', place: 'Goa, India',
     points: [
       'Reduced stockouts by 27% and improved SLA compliance by 16–20% using ARIMA, Prophet, LSTM & Vertex AI with LLM-assisted demand planning over 8.3M+ orders',
       'Enhanced efficiency by 24% via LangChain recommendation agents with FAISS across 8M+ orders; deployed Flask APIs on AWS with agent-assisted monitoring',
@@ -79,13 +79,13 @@ export default function App() {
         <motion.div {...fade} className="portrait"><img src={heroImg} alt="Anish Kuvelkar" /><div className="badge">PepGenX 2.0<br/><b>Evaluation · Observability · Red-teaming</b></div></motion.div>
       </section>
 
-      <section className="strip"><span>Python 5 yrs</span><span>SQL 5 yrs</span><span>Docker 3 yrs</span><span>LangGraph</span><span>Azure</span><span>Kubernetes</span><span>MCP</span><span>OpenTelemetry</span></section>
+      <section className="logoStrip"><span>Experience with</span><span className="logoChip"><img src="/logos/pepsico.png" alt="PepsiCo logo" />PepsiCo</span><span className="logoChip"><img src="/logos/mckesson.png" alt="McKesson logo" />McKesson</span><span className="logoChip"><img src="/logos/tiger.png" alt="Tiger Analytics logo" />Tiger Analytics</span><span className="logoChip"><b>B</b>BalanX-Bio</span><span className="logoChip"><b>B</b>BrownTape</span><span className="logoChip"><img src="/logos/syracuse.png" alt="Syracuse University logo" />Syracuse</span></section><section className="strip"><span>Python 5 yrs</span><span>SQL 5 yrs</span><span>Docker 3 yrs</span><span>LangGraph</span><span>Azure</span><span>Kubernetes</span><span>MCP</span><span>OpenTelemetry</span></section>
 
       <section id="work" className="section">
         <motion.div {...fade}><p className="eyebrow">Experience</p><h2>Most recent first. Exact impact.</h2></motion.div>
         <div className="timeline">{experience.map(job => <motion.article {...fade} className="job" key={job.company+job.date}>
           <div className="jobMeta"><span>{job.date}</span><span>{job.place}</span></div>
-          <div><h3>{job.role}</h3><p className="company">{job.company}</p><ul>{job.points.map(p => <li key={p}>{p}</li>)}</ul></div>
+          <div><h3>{job.role}</h3><p className="company">{job.company}</p><div className="logos">{job.logos.map(([name,src]) => <span className="logoChip" key={name}>{src ? <img src={src} alt={name + " logo"} /> : <b>{name[0]}</b>}{name}</span>)}</div><ul>{job.points.map(p => <li key={p}>{p}</li>)}</ul></div>
         </motion.article>)}</div>
       </section>
 
