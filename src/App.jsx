@@ -70,10 +70,10 @@ export default function App() {
     <main id="top">
       <section className="hero">
         <motion.div {...fade} className="heroCopy">
-          <p className="eyebrow">GenAI & Agentic AI Engineer · Amsterdam-ready · Requires NL Sponsorship</p>
+          <p className="eyebrow">GenAI & Agentic AI Engineer · Production Agents · Evaluation · Observability</p>
           <h1>I build production AI agents people can trust.</h1>
           <p className="lead">I’m Anish Kuvelkar. At PepsiCo, I work on PepGenX 2.0 — a platform for creating agents, tools, and MCP servers, then deploying them dev-to-QA-to-prod with evaluation as a service, observability, and red-teaming built in.</p>
-          <div className="actions"><a className="primary" href="#work">See impact</a><a className="secondary" href="https://github.com/anishkuvelkar" target="_blank" rel="noreferrer">GitHub</a><a className="secondary" href="https://www.linkedin.com/in/anishkuvelkar" target="_blank" rel="noreferrer">LinkedIn</a></div>
+          <div className="actions"><a className="primary" href="#work">See impact</a><a className="secondary" href="/Anish_Kuvelkar_Resume.pdf" download>Download resume</a><a className="secondary" href="https://github.com/anishkuvelkar" target="_blank" rel="noreferrer">GitHub</a><a className="secondary" href="https://www.linkedin.com/in/anishkuvelkar" target="_blank" rel="noreferrer">LinkedIn</a></div>
           <div className="metrics">{metrics.map(([v,l]) => <div key={l}><strong>{v}</strong><span>{l}</span></div>)}</div>
         </motion.div>
         <motion.div {...fade} className="portrait"><img src={heroImg} alt="Anish Kuvelkar" /><div className="badge">PepGenX 2.0<br/><b>Evaluation · Observability · Red-teaming</b></div></motion.div>
@@ -105,9 +105,9 @@ export default function App() {
       </section>
 
       <section id="contact" className="contact">
-        <p className="eyebrow">Next role</p><h2>Let’s build reliable agents in Amsterdam.</h2>
-        <p>Open to GenAI, forward-deployed, AI platform, and ML engineering roles. I require Dutch Highly Skilled Migrant sponsorship and will relocate after permit approval.</p>
-        <div className="actions center"><a className="primary" href="mailto:anishkuvelkar88@gmail.com">anishkuvelkar88@gmail.com</a><a className="secondary" href="tel:+16802079450">+1 (680) 207-9450</a></div>
+        <p className="eyebrow">Next role</p><h2>Let’s build reliable agents.</h2>
+        <p>Open to GenAI, forward-deployed, AI platform, and ML engineering roles.</p>
+        <div className="actions center"><a className="primary" href="/Anish_Kuvelkar_Resume.pdf" download>Download resume</a><a className="secondary" href="mailto:anishkuvelkar88@gmail.com">anishkuvelkar88@gmail.com</a><a className="secondary" href="tel:+16802079450">+1 (680) 207-9450</a></div>
       </section>
     </main>
     <footer>© {new Date().getFullYear()} Anish Kuvelkar · GenAI & Agentic AI Engineer</footer>
