@@ -2,12 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import heroImg from './images/HeroImg.jpg';
 
-const metrics = [
-  ['100%', 'injected tool errors caught'],
-  ['13/13', 'red-team adversarial tests'],
-  ['8.3M+', 'orders in demand planning'],
-  ['2 years', 'ahead of industry standards'],
-];
 const experience = [
   {
     company: 'Tiger Analytics · Client: PepsiCo', logos: [['Tiger Analytics','/logos/tiger.png'],['PepsiCo','/logos/pepsico.png']], role: 'GenAI Engineer — Project PepGenX 2.0 | AI Observability', date: 'Oct 2026 — Present', place: 'Dallas, TX',
@@ -74,11 +68,21 @@ export default function App() {
           <h1>I build production AI agents people can trust.</h1>
           <p className="lead">I’m Anish Kuvelkar. At PepsiCo, I work on PepGenX 2.0 — a platform for creating agents, tools, and MCP servers, then deploying them dev-to-QA-to-prod with evaluation as a service, observability, and red-teaming built in.</p>
           <div className="actions"><a className="primary" href="#work">See impact</a><a className="secondary" href="/Anish_Kuvelkar_Resume.pdf" download>Download resume</a><a className="secondary" href="https://github.com/anishkuvelkar" target="_blank" rel="noreferrer">GitHub</a><a className="secondary" href="https://www.linkedin.com/in/anishkuvelkar" target="_blank" rel="noreferrer">LinkedIn</a></div>
-          <div className="metrics">{metrics.map(([v,l]) => <div key={l}><strong>{v}</strong><span>{l}</span></div>)}</div>
         </motion.div>
         <motion.div {...fade} className="portrait"><img src={heroImg} alt="Anish Kuvelkar" /><div className="badge">PepGenX 2.0<br/><b>Evaluation · Observability · Red-teaming</b></div></motion.div>
       </section>
 
+      <section className="section pepsi">
+        <motion.div {...fade}><p className="eyebrow">PepsiCo · PepGenX 2.0</p><h2>What I built at PepsiCo.</h2></motion.div>
+        <div className="cards">
+          <motion.article {...fade} className="card"><p>Platform</p><h3>Agents, tools & MCP servers</h3><span>PepGenX 2.0 is an end-to-end GenAI platform where PepsiCo teams create agents, tools, and MCP servers and deploy them through development, QA, and production. The repo cloner cloned a template to GitHub, developers pulled it locally, and cloud plus evaluation metrics were preconfigured based on whether an agent, tool, or MCP server was being created.</span></motion.article>
+          <motion.article {...fade} className="card"><p>Deployment pipeline</p><h3>Branch → QA → Prod</h3><span>There was no form. We built locally and pushed to different branches, triggering pipelines with Apigee proxy URLs. We tested first in QA using the agent/tool/MCP Apigee URL; when it worked properly, we pushed to production, where another pipeline ran different evaluations and red-teaming and produced another Apigee URL.</span></motion.article>
+          <motion.article {...fade} className="card"><p>My role</p><h3>Evaluation as a service</h3><span>I worked on red-teaming and evaluation as a service: setting up LLM judges, creating new metric cards, and building evaluation into the deployment pipeline. I created 4 LLM-as-a-judge orchestrator metrics in EaaS using FastAPI and Azure OpenAI.</span></motion.article>
+          <motion.article {...fade} className="card"><p>Observability</p><h3>OpenTelemetry + Kafka</h3><span>I instrumented a Temporal worker using LangGraph, A2A, and MCP with OpenTelemetry across 3 agents, streaming spans through producer and consumer OTel collectors via Kafka into Arize on Kubernetes.</span></motion.article>
+          <motion.article {...fade} className="card"><p>Quality gates</p><h3>Evaluators & red-teaming</h3><span>I established 11 RAG, safety, and tool-calling evaluators on golden datasets, including a custom tool-output judge. I implemented automated red-team CI gates with Promptfoo and GitHub Actions and fixed a system-prompt leak.</span></motion.article>
+          <motion.article {...fade} className="card"><p>Production</p><h3>Azure Kubernetes Service</h3><span>I deployed 5 containerized AI agents to Azure Kubernetes Service with Helm, Argo CD, GitOps, and Claude Code, as part of a fixed 20-week project timeline.</span></motion.article>
+        </div>
+      </section>
       <section className="logoStrip"><span>Experience with</span><span className="logoChip"><img src="/logos/pepsico.png" alt="PepsiCo logo" />PepsiCo</span><span className="logoChip"><img src="/logos/mckesson.png" alt="McKesson logo" />McKesson</span><span className="logoChip"><img src="/logos/tiger.png" alt="Tiger Analytics logo" />Tiger Analytics</span><span className="logoChip"><b>B</b>BalanX-Bio</span><span className="logoChip"><b>B</b>BrownTape</span><span className="logoChip"><img src="/logos/syracuse.png" alt="Syracuse University logo" />Syracuse</span></section><section className="strip"><span>Python 5 yrs</span><span>SQL 5 yrs</span><span>Docker 3 yrs</span><span>LangGraph</span><span>Azure</span><span>Kubernetes</span><span>MCP</span><span>OpenTelemetry</span></section>
 
       <section id="work" className="section">
